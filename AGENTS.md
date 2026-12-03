@@ -263,3 +263,15 @@ The initial UI rendered by the component on the client must be identical to the 
 
 * Use the `use_server_future` hook instead of `use_resource`. It runs the future on the server, serializes the result, and sends it to the client, ensuring the client has the data immediately for its first render.
 * Any code that relies on browser-specific APIs (like accessing `localStorage`) must be run *after* hydration. Place this code inside a `use_effect` hook.
+
+## PR 提出前のローカルレビュー
+
+すべての PR で、提出前にコーディングエージェントがローカルの作業ツリーでベースブランチとの全差分をレビューする。人・Bot・エージェントによる提出、ドラフト、依存更新、リリース・カナリアも対象とする。自動作成元で実行できない場合は、担当者がローカルレビューを手配する。
+
+要修正の指摘を解消し、最終差分を再レビューしてから提出する。新しいコミットを push した場合やベースブランチを変更した場合は再レビューし、本文の記録を更新する。テストや GitHub 上のレビューは別途、既存の要件に従う。
+
+PR 本文には確認内容と指摘への対応を記載し、次の形式の行を1つ添える。SHA は `git rev-parse HEAD` の完全な値を使い、プレースホルダーは実際の値に置き換える。
+
+```text
+Local-Agent-Review: PASS <head SHA> <base branch> by <agent name>
+```
